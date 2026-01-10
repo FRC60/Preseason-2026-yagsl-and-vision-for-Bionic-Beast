@@ -13,6 +13,8 @@ import swervelib.SwerveInputStream;
 
 import com.pathplanner.lib.commands.PathPlannerAuto;
 
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
@@ -78,13 +80,28 @@ public class RobotContainer {
     m_driverController.rightBumper().onTrue(Commands.runOnce(driveBase::StartingGyroAngleAndWheels));
 
 
-    m_driverController.y().onTrue(Commands.runOnce(driveBase::goRobert));
 
+    m_driverController.y().onTrue(Commands.runOnce(driveBase::findClosestReef));
+    m_driverController.y().whileTrue(driveBase.driveToClosestReef());    
+    
     m_driverController.x().onTrue(Commands.runOnce(driveBase::addFakeVisionReading));
+    
+    m_driverController.a().whileTrue(driveBase.driveToStart());
+    //north south
+    m_driverController.povUp().whileTrue(driveBase.driveToAngle(0, driveAgularVelocity));
+    m_driverController.povDown().whileTrue(driveBase.driveToAngle(180, driveAgularVelocity));
+    // Right left
+    m_driverController.povRight().whileTrue(driveBase.driveToAngle(-90, driveAgularVelocity));
+    m_driverController.povLeft().whileTrue(driveBase.driveToAngle(90, driveAgularVelocity));
+    
+    m_driverController.pov(315).whileTrue(driveBase.driveToAngle(45, driveAgularVelocity));
+    m_driverController.pov(45).whileTrue(driveBase.driveToAngle(-45, driveAgularVelocity));
 
+    m_driverController.pov(225).whileTrue(driveBase.driveToAngle(135, driveAgularVelocity));
+    m_driverController.pov(135).whileTrue(driveBase.driveToAngle(-135, driveAgularVelocity));
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
-    m_driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
+    m_driverController.b().whileTrue(driveBase.driveTo());
   }
 
   /**

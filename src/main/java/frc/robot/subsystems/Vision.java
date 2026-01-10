@@ -344,9 +344,9 @@ public class Vision
     //                            Units.inchesToMeters(10.981),
     //                            Units.inchesToMeters(8.44)),
     //          VecBuilder.fill(4, 4, 8), VecBuilder.fill(0.5, 0.5, 1)),
-    /**
-     * Right Camera
-     */
+    // /**
+    //  * Right Camera
+    //  */
     // RIGHT_CAM("right",
     //           new Rotation3d(0, Math.toRadians(-24.094), Math.toRadians(-30)),
     //           new Translation3d(Units.inchesToMeters(12.056),
@@ -359,9 +359,9 @@ public class Vision
      */
     CENTER_CAM("Arducam_OV9782_USB_Camera",
                new Rotation3d(0, Units.degreesToRadians(180), 0),
-               new Translation3d(Units.inchesToMeters(-4.628),
+               new Translation3d(Units.inchesToMeters(-14.5),
                                  Units.inchesToMeters(0),
-                                 Units.inchesToMeters(14.5)),
+                                 Units.inchesToMeters(6.5)),
                VecBuilder.fill(3, 3, 8), VecBuilder.fill(0.7, 0.7, 1.2));
 
     /**

@@ -19,5 +19,5 @@ public final class Constants {
     public static final int kDriverControllerPort = 0;
     public static final double DEADBAND = 0.05;
   }
-  public static final double MAX_SPEED = Units.feetToMeters(15);
+  public static final double MAX_SPEED = Units.feetToMeters(20);
 }
